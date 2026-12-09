@@ -1,5 +1,11 @@
 import { RichText, useBlockProps } from '@wordpress/block-editor';
-import ArrowIcon from './arrow-icon';
+import {
+	CTA_CLASS,
+	CTA_ICON_CLASS,
+	ChevronIcon,
+	overlayClass,
+	overlayStyle,
+} from './card-style';
 
 export default function save( { attributes } ) {
 	const {
@@ -13,6 +19,7 @@ export default function save( { attributes } ) {
 		ctaText,
 		linkUrl,
 		linkNewTab,
+		overlayColor,
 	} = attributes;
 
 	// Dans un sélecteur, `name` relie les cartes en accordéon exclusif. Une
@@ -25,6 +32,7 @@ export default function save( { attributes } ) {
 			'group relative flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 transition-all duration-500 ease-in-out motion-reduce:transition-none min-w-[220px] min-h-[480px] sm:h-[480px] sm:min-h-0',
 		name: groupName,
 		open: defaultOpen || undefined,
+		style: overlayStyle( overlayColor ),
 	} );
 
 	const hasBadge = badge && badge.trim().length > 0;
@@ -43,7 +51,7 @@ export default function save( { attributes } ) {
 					/>
 				) }
 				<span
-					className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent"
+					className={ overlayClass( overlayColor ) }
 					aria-hidden="true"
 				/>
 				{ hasBadge && (
@@ -70,7 +78,7 @@ export default function save( { attributes } ) {
 				{ hasCta &&
 					( linkUrl ? (
 						<a
-							className="ufo-card-switcher__cta inline-flex w-fit items-center gap-2 rounded-md bg-background px-4 py-2 text-sm font-medium text-slate-900 no-underline hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+							className={ CTA_CLASS }
 							href={ linkUrl }
 							target={ linkNewTab ? '_blank' : undefined }
 							rel={
@@ -82,16 +90,26 @@ export default function save( { attributes } ) {
 								className="ufo-card-switcher__cta-text"
 								value={ ctaText }
 							/>
-							<ArrowIcon />
+							<span
+								className={ CTA_ICON_CLASS }
+								aria-hidden="true"
+							>
+								<ChevronIcon />
+							</span>
 						</a>
 					) : (
-						<span className="ufo-card-switcher__cta inline-flex w-fit items-center gap-2 rounded-md bg-background px-4 py-2 text-sm font-medium text-slate-900">
+						<span className={ CTA_CLASS }>
 							<RichText.Content
 								tagName="span"
 								className="ufo-card-switcher__cta-text"
 								value={ ctaText }
 							/>
-							<ArrowIcon />
+							<span
+								className={ CTA_ICON_CLASS }
+								aria-hidden="true"
+							>
+								<ChevronIcon />
+							</span>
 						</span>
 					) ) }
 			</div>

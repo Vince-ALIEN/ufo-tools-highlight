@@ -6,7 +6,9 @@
   "category": "ufo-blocks",
   "icon": "LayersArrowUp",
   "description": "Une carte image + titre, dans un sélecteur de cartes ou seule (cellule ufo Row…) : étiquette, description et bouton révélés à l’ouverture (toujours visibles sur mobile).",
-  "usesContext": ["ufo-highlight/switcherId"],
+  "usesContext": [
+    "ufo-highlight/switcherId"
+  ],
   "supports": {
     "html": false
   },
@@ -71,6 +73,10 @@
     "linkNewTab": {
       "type": "boolean",
       "default": false
+    },
+    "overlayColor": {
+      "type": "string",
+      "default": ""
     }
   }
 }

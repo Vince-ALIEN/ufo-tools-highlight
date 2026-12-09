@@ -5,6 +5,21 @@ Tous les changements notables de ce projet seront documentés dans ce fichier.
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-09
+
+### Added
+- **Couleur du voile** de « UFO Carte du sélecteur » (panneau Couleur) : une couleur de la palette du thème, limitée aux couleurs assez contrastées avec le texte blanc (WCAG AA), comme le fond des cartes d'Ufo Tools Bento. Sans couleur choisie, le voile ardoise d'origine.
+- Filtre `ufo_tools_highlight_card_button_classes` : classes du bouton selon le thème (par défaut `btn is-style-light`).
+
+### Changed
+- **Bouton de la carte** : structure du bloc ufo-button d'Ufo Tools Blocks (`.btn` + `.btn__icon`, chevron Lucide), stylée par le thème comme ses autres boutons, au lieu du bouton blanc propre au bloc. Les cartes existantes restent valides (dépréciation) et passent au nouveau bouton à la prochaine sauvegarde.
+
+### Fixed
+- **Photos floues des cartes fermées** : `sizes` explicite (largeur nécessaire pour couvrir la carte de 480 px de haut) et sans `auto`, que WordPress 6.7 ajoute aux images en chargement différé et qui faisait choisir une image à la largeur de la carte fermée (`includes/image-sizes.php`).
+
+### Security
+- Une couleur de voile qui n'est pas un slug de la palette est retirée du style de la carte au rendu.
+
 ## [1.1.0] - 2026-10-29
 
 ### Added

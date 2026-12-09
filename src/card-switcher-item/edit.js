@@ -10,6 +10,8 @@ import {
 	MediaUploadCheck,
 	MediaReplaceFlow,
 	LinkControl,
+	PanelColorSettings,
+	useSettings,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
 import {
@@ -22,7 +24,14 @@ import {
 	ToolbarButton,
 } from '@wordpress/components';
 import { link, linkOff, starEmpty, starFilled } from '@wordpress/icons';
-import ArrowIcon from './arrow-icon';
+import {
+	CTA_CLASS,
+	CTA_ICON_CLASS,
+	ChevronIcon,
+	contrastWithWhite,
+	overlayClass,
+	overlayStyle,
+} from './card-style';
 
 export default function Edit( {
 	attributes,
@@ -44,7 +53,17 @@ export default function Edit( {
 		ctaText,
 		linkUrl,
 		linkNewTab,
+		overlayColor,
 	} = attributes;
+
+	// Palette du thème, limitée aux couleurs lisibles sous du texte blanc (AA).
+	const [ themePalette ] = useSettings( 'color.palette.theme' );
+	const overlayColors = ( themePalette ?? [] ).filter(
+		( color ) => contrastWithWhite( color.color ) >= 4.5
+	);
+	const currentOverlay = overlayColors.find(
+		( color ) => color.slug === overlayColor
+	);
 
 	const [ isLinkPopoverOpen, setIsLinkPopoverOpen ] = useState( false );
 	const [ ctaAnchor, setCtaAnchor ] = useState( null );
@@ -125,6 +144,7 @@ export default function Edit( {
 		className:
 			'group relative flex flex-1 flex-col justify-end overflow-hidden rounded-2xl bg-slate-900 transition-all duration-500 ease-in-out motion-reduce:transition-none min-w-[220px] min-h-[480px] sm:h-[480px] sm:min-h-0',
 		open: isOpen || undefined,
+		style: overlayStyle( overlayColor ),
 		'aria-label': position
 			? sprintf(
 					/* translators: 1: card position, 2: number of cards. */
@@ -263,6 +283,36 @@ export default function Edit( {
 					/>
 				</PanelBody>
 
+				<PanelColorSettings
+					title={ __( 'Couleur', 'ufo-tools-highlight' ) }
+					disableCustomColors
+					colorSettings={ [
+						{
+							label: __(
+								'Voile sur l’image',
+								'ufo-tools-highlight'
+							),
+							colors: overlayColors,
+							value: currentOverlay?.color,
+							onChange: ( value ) => {
+								const color = overlayColors.find(
+									( c ) => c.color === value
+								);
+								setAttributes( {
+									overlayColor: color ? color.slug : '',
+								} );
+							},
+						},
+					] }
+				>
+					<p className="components-base-control__help">
+						{ __(
+							'Seules les couleurs du thème assez contrastées avec le texte blanc sont proposées. Sans couleur : voile ardoise.',
+							'ufo-tools-highlight'
+						) }
+					</p>
+				</PanelColorSettings>
+
 				<PanelBody
 					title={ __( 'Comportement', 'ufo-tools-highlight' ) }
 					initialOpen={ false }
@@ -345,7 +395,7 @@ export default function Edit( {
 						</span>
 					) }
 					<span
-						className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent"
+						className={ overlayClass( overlayColor ) }
 						aria-hidden="true"
 					/>
 					<RichText
@@ -389,7 +439,7 @@ export default function Edit( {
 						) }
 						allowedFormats={ [ 'core/bold', 'core/italic' ] }
 					/>
-					<span className="ufo-card-switcher__cta inline-flex w-fit items-center gap-2 rounded-md bg-background px-4 py-2 text-sm font-medium text-slate-900 no-underline hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background">
+					<span className={ CTA_CLASS }>
 						<RichText
 							tagName="span"
 							className="ufo-card-switcher__cta-text"
@@ -403,7 +453,9 @@ export default function Edit( {
 							) }
 							allowedFormats={ [] }
 						/>
-						<ArrowIcon />
+						<span className={ CTA_ICON_CLASS } aria-hidden="true">
+							<ChevronIcon />
+						</span>
 					</span>
 				</div>
 			</div>

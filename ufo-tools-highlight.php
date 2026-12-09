@@ -5,7 +5,7 @@
  * Description:       Bloc Gutenberg « Sélecteur de cartes » interactif et accessible (clavier + lecteurs d'écran), sans JavaScript sur le site.
  * Requires at least: 6.3
  * Requires PHP:      7.4
- * Version:           1.1.0
+ * Version:           1.2.0
  * Author:            Vincent LASSERRE
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -47,6 +47,7 @@ require_once plugin_dir_path(__FILE__) . 'includes/class-ufo-tools-highlight-upd
 // depuis GitHub ne vérifie pas « Requires at least ».
 if (class_exists('WP_HTML_Tag_Processor')) {
     require_once plugin_dir_path(__FILE__) . 'includes/legacy-markup.php';
+    require_once plugin_dir_path(__FILE__) . 'includes/image-sizes.php';
 }
 
 // Mises à jour depuis les releases GitHub (hors is_admin() : la
